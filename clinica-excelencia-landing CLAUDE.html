@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Excelência — Audição e Desenvolvimento Humano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17323C;
+    --petrol:#2C6E7F;
+    --petrol-deep:#1F4F5C;
+    --amber:#E2993C;
+    --coral:#EA9D86;
+    --paper:#F1F5F2;
+    --paper-2:#E7EDE8;
+    --line:rgba(23,50,60,0.14);
+    --charcoal:#22302E;
+    --white:#FDFEFD;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+    font-weight:600;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--petrol);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--amber);
+    display:inline-block;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,245,242,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--ink);
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo svg{width:26px;height:26px;flex-shrink:0;}
+  .nav-links{
+    display:flex; gap:34px;
+    font-size:0.88rem;
+    font-weight:500;
+  }
+  .nav-links a{ text-decoration:none; color:var(--charcoal); opacity:0.75; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    display:flex; align-items:center; gap:8px;
+    background:var(--ink);
+    color:var(--white);
+    padding:10px 18px;
+    border-radius:100px;
+    font-size:0.85rem;
+    font-weight:500;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 60px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.06;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--petrol);
+  }
+  .hero p.lede{
+    font-size:1.08rem;
+    line-height:1.6;
+    color:#3E4E4C;
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex; gap:14px; flex-wrap:wrap;
+    margin-bottom:34px;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:var(--ink);
+    padding:14px 26px;
+    border-radius:100px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+    box-shadow:0 0 0 0 rgba(226,153,60,0.4);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(226,153,60,0.35);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--ink);
+    padding:14px 24px;
+    border-radius:100px;
+    text-decoration:none;
+    font-weight:500;
+    font-size:0.95rem;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover{ border-color:var(--petrol); background:rgba(44,110,127,0.06); }
+
+  .rating-chip{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:0.85rem;
+    color:var(--charcoal);
+  }
+  .stars{ color:var(--amber); letter-spacing:1px; font-size:0.95rem;}
+
+  /* Audiogram / soundwave signature */
+  .wave-visual{
+    position:relative;
+    aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .wave-visual svg{ width:100%; height:100%; }
+  .wave-path{
+    fill:none;
+    stroke:var(--petrol);
+    stroke-width:2.4;
+    stroke-linecap:round;
+  }
+  .wave-path.accent{ stroke:var(--amber); stroke-width:3; }
+  .wave-path.soft{ stroke:var(--coral); stroke-width:1.6; opacity:0.7;}
+  .pulse-dot{
+    animation:pulse 2.6s ease-in-out infinite;
+    transform-origin:center;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.35); opacity:0.55; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pulse-dot{ animation:none; }
+  }
+
+  /* ---------- Trust bar ---------- */
+  .trust-bar{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+    background:var(--paper-2);
+  }
+  .trust-row{
+    display:flex; flex-wrap:wrap;
+    gap:28px 44px;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    color:var(--petrol-deep);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .trust-row span{ white-space:nowrap; }
+
+  /* ---------- SECTION shared ---------- */
+  section{ padding:96px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 3vw, 2.4rem);
+    margin-top:14px;
+    line-height:1.15;
+  }
+
+  /* ---------- SOBRE ---------- */
+  .sobre{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:860px){ .sobre{ grid-template-columns:1fr; } }
+  .sobre p{
+    font-size:1.03rem;
+    line-height:1.75;
+    color:#3E4E4C;
+    margin-bottom:18px;
+  }
+  .sobre-figures{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .sobre-figures div{
+    background:var(--white);
+    padding:26px 22px;
+  }
+  .sobre-figures .num{
+    font-family:'Fraunces', serif;
+    font-size:2.1rem;
+    color:var(--petrol);
+    font-weight:600;
+    display:block;
+  }
+  .sobre-figures .label{
+    font-size:0.82rem;
+    color:#5B6A68;
+    margin-top:4px;
+  }
+
+  /* ---------- ESPECIALIDADES ---------- */
+  .audio-block{
+    background:var(--ink);
+    color:var(--white);
+    border-radius:22px;
+    padding:52px;
+    margin-bottom:28px;
+    position:relative;
+    overflow:hidden;
+  }
+  .audio-block .eyebrow{ color:var(--coral); }
+  .audio-block .eyebrow::before{ background:var(--coral); }
+  .audio-block h3{ color:var(--white); font-size:1.6rem; margin:12px 0 18px; }
+  .audio-block p{ color:rgba(253,254,253,0.78); max-width:52ch; line-height:1.7; margin-bottom:26px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    border:1px solid rgba(253,254,253,0.28);
+    color:var(--white);
+    font-size:0.84rem;
+    padding:9px 16px;
+    border-radius:100px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .audio-bg-wave{ position:absolute; right:-40px; bottom:-30px; width:340px; opacity:0.5; pointer-events:none;}
+
+  .specialty-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  @media (max-width:760px){ .specialty-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .specialty-grid{ grid-template-columns:1fr; } }
+  .specialty-card{
+    background:var(--white);
+    padding:30px 26px;
+    transition:background .2s;
+  }
+  .specialty-card:hover{ background:var(--paper-2); }
+  .specialty-card .mark{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--petrol);
+    margin-bottom:14px;
+    display:block;
+  }
+  .specialty-card h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.08rem;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .specialty-card p{
+    font-size:0.9rem;
+    color:#5B6A68;
+    line-height:1.55;
+  }
+
+  /* ---------- DIFERENCIAIS / ACESSIBILIDADE ---------- */
+  .diff-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+  }
+  @media (max-width:860px){ .diff-wrap{ grid-template-columns:1fr; gap:40px;} }
+  .diff-list{ list-style:none; }
+  .diff-list li{
+    display:flex; gap:16px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.98rem;
+    line-height:1.5;
+  }
+  .diff-list li:first-child{ padding-top:0; }
+  .diff-list .ico{
+    flex-shrink:0; width:20px; height:20px; margin-top:2px;
+    color:var(--petrol);
+  }
+
+  /* ---------- DEPOIMENTOS ---------- */
+  .review-strip{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:24px;
+  }
+  @media (max-width:760px){ .review-strip{ grid-template-columns:1fr; } }
+  .review-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px 28px;
+  }
+  .review-card .stars{ margin-bottom:14px; display:block; }
+  .review-card p{
+    font-size:1rem;
+    line-height:1.6;
+    color:var(--charcoal);
+    margin-bottom:20px;
+    font-style:italic;
+  }
+  .review-card .who{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:#5B6A68;
+    display:flex;
+    justify-content:space-between;
+  }
+  .rating-hero{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:36px; flex-wrap:wrap;
+  }
+  .rating-hero .big{
+    font-family:'Fraunces', serif;
+    font-size:3.2rem;
+    color:var(--ink);
+    font-weight:600;
+  }
+
+  /* ---------- HORARIOS + CONTATO ---------- */
+  .info-band{
+    background:var(--paper-2);
+    border-radius:22px;
+    padding:56px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  @media (max-width:860px){ .info-band{ grid-template-columns:1fr; padding:36px 26px; gap:40px;} }
+  .hours-table{ width:100%; border-collapse:collapse; margin-top:20px;}
+  .hours-table td{
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.92rem;
+  }
+  .hours-table td:first-child{ color:var(--ink); font-weight:500; width:40%;}
+  .hours-table td:last-child{ color:#4A5957; font-family:'IBM Plex Mono', monospace; font-size:0.83rem; text-align:right;}
+  .hours-table tr.closed td:last-child{ color:var(--coral); }
+
+  .contact-block h3{ font-size:1.3rem; margin-bottom:6px;}
+  .contact-block .addr{ color:#4A5957; font-size:0.95rem; line-height:1.6; margin:14px 0 26px;}
+  .contact-line{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .contact-line:last-of-type{ border-bottom:none; }
+  .contact-line .ico{ width:18px; height:18px; color:var(--petrol); flex-shrink:0;}
+  .tag-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .tag{
+    font-size:0.76rem;
+    font-family:'IBM Plex Mono', monospace;
+    padding:6px 12px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:100px;
+    color:var(--petrol-deep);
+  }
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    text-align:center;
+    padding:100px 0 110px;
+  }
+  .final-cta h2{
+    font-size:clamp(2rem, 4vw, 3rem);
+    max-width:16ch;
+    margin:18px auto 30px;
+    line-height:1.12;
+  }
+  .final-cta .btn-primary{ padding:17px 34px; font-size:1.02rem; }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px 0;
+    font-size:0.82rem;
+    color:#5B6A68;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  footer .logo{ font-size:0.95rem; }
+
+  ::selection{ background:var(--amber); color:var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="13" cy="13" r="12" stroke="#2C6E7F" stroke-width="1.4"/>
+        <path d="M6 13c1.5-4 2.5-4 3.5 0s2-6 3.5 0 2-8 3.5 0 2 4 3.5 0" stroke="#E2993C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      Clínica Excelência
+    </div>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#especialidades">Especialidades</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#depoimentos">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="nav-cta" href="tel:+554491317877">Agendar avaliação</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Campo Mourão · PR</span>
+        <h1>Cuidamos da <em>audição</em>, do desenvolvimento e de cada fase da vida.</h1>
+        <p class="lede">Clínica multidisciplinar que une tecnologia, ciência e cuidado humanizado — de aparelhos auditivos de alta performance a terapias especializadas para o desenvolvimento humano.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="tel:+554491317877">
+            Agendar avaliação — (44) 99131-7877
+          </a>
+          <a class="btn-ghost" href="#especialidades">Ver especialidades</a>
+        </div>
+        <div class="rating-chip">
+          <span class="stars">★★★★★</span>
+          <span><strong>4,9</strong> de 5 — 45 avaliações no Google</span>
+        </div>
+      </div>
+
+      <div class="wave-visual" aria-hidden="true">
+        <svg viewBox="0 0 320 320">
+          <circle cx="160" cy="160" r="118" stroke="#2C6E7F" stroke-opacity="0.18" stroke-width="1" fill="none"/>
+          <circle cx="160" cy="160" r="86" stroke="#2C6E7F" stroke-opacity="0.28" stroke-width="1" fill="none"/>
+          <path class="wave-path soft" d="M20 170 Q45 150 60 170 T100 170 T140 170 T180 170 T220 170 T260 170 T300 170" />
+          <path class="wave-path accent" d="M20 160 Q40 100 60 160 T100 210 T140 90 T180 200 T220 120 T260 175 T300 160" />
+          <path class="wave-path" d="M20 150 Q45 175 60 150 T100 150 T140 150 T180 150 T220 150 T260 150 T300 150" opacity="0.55"/>
+          <circle class="pulse-dot" cx="180" cy="90" r="5" fill="#E2993C"/>
+          <circle cx="180" cy="90" r="5" fill="none" stroke="#E2993C" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="wrap trust-row">
+      <span>Aparelhos auditivos de alta tecnologia</span>
+      <span>Exames audiométricos completos</span>
+      <span>Atendimento acessível</span>
+      <span>Espaço seguro LGBTQ+</span>
+      <span>4,9 · 45 avaliações</span>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap sobre">
+      <div class="section-head" style="margin-bottom:0;">
+        <span class="eyebrow">Sobre a clínica</span>
+        <h2>Excelência no cuidado com a audição e o desenvolvimento humano</h2>
+      </div>
+      <div>
+        <p>A Clínica Excelência — Especialidades e Aparelhos Auditivos é uma clínica multidisciplinar no centro de Campo Mourão, que une tecnologia, ciência e cuidado humanizado para todas as fases da vida.</p>
+        <p>Do exame audiométrico à adaptação de aparelhos auditivos, e das terapias infantis à avaliação neuropsicológica, cada atendimento é conduzido por profissionais especializados, com escuta atenta e acompanhamento próximo em cada etapa.</p>
+        <div class="sobre-figures">
+          <div><span class="num">4,9</span><span class="label">nota média no Google</span></div>
+          <div><span class="num">45</span><span class="label">avaliações de pacientes</span></div>
+          <div><span class="num">5</span><span class="label">especialidades multidisciplinares</span></div>
+          <div><span class="num">6</span><span class="label">dias de atendimento por semana</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES -->
+  <section id="especialidades">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">O que oferecemos</span>
+        <h2>Especialidades pensadas para cada etapa da vida</h2>
+      </div>
+
+      <div class="audio-block">
+        <svg class="audio-bg-wave" viewBox="0 0 300 200" fill="none">
+          <path d="M0 100 Q20 40 40 100 T80 100 T120 100 T160 100 T200 100 T240 100 T280 100" stroke="#EA9D86" stroke-width="2" opacity="0.6"/>
+          <path d="M0 120 Q20 160 40 120 T80 120 T120 120 T160 120 T200 120 T240 120 T280 120" stroke="#2C6E7F" stroke-width="2" opacity="0.5"/>
+        </svg>
+        <span class="eyebrow">Audiologia</span>
+        <h3>Audição, avaliada e cuidada com precisão</h3>
+        <p>Aparelhos auditivos de alta tecnologia, exames auditivos completos e reabilitação com fonoaudiólogos especializados — incluindo pilhas para aparelhos disponíveis na clínica.</p>
+        <div class="chip-row">
+          <span class="chip">Audiometria</span>
+          <span class="chip">Imitanciometria</span>
+          <span class="chip">Adaptação de aparelhos auditivos</span>
+          <span class="chip">Terapias auditivas</span>
+        </div>
+      </div>
+
+      <div class="specialty-grid">
+        <div class="specialty-card">
+          <span class="mark">01</span>
+          <h4>Terapia ABA</h4>
+          <p>Intervenção comportamental estruturada para o desenvolvimento infantil.</p>
+        </div>
+        <div class="specialty-card">
+          <span class="mark">02</span>
+          <h4>Psicologia</h4>
+          <p>Acompanhamento psicológico para crianças, adolescentes e adultos.</p>
+        </div>
+        <div class="specialty-card">
+          <span class="mark">03</span>
+          <h4>Avaliação Neuropsicológica</h4>
+          <p>Investigação aprofundada de funções cognitivas e comportamentais.</p>
+        </div>
+        <div class="specialty-card">
+          <span class="mark">04</span>
+          <h4>Terapia Ocupacional</h4>
+          <p>Suporte ao desenvolvimento de habilidades para a vida diária.</p>
+        </div>
+        <div class="specialty-card">
+          <span class="mark">05</span>
+          <h4>Psicopedagogia</h4>
+          <p>Acompanhamento das dificuldades de aprendizagem, em parceria com escola e família.</p>
+        </div>
+        <div class="specialty-card">
+          <span class="mark">06</span>
+          <h4>Pilhas e acessórios</h4>
+          <p>Pilhas para aparelhos auditivos disponíveis, sem precisar sair da clínica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais">
+    <div class="wrap diff-wrap">
+      <div>
+        <span class="eyebrow">Estrutura e acolhimento</span>
+        <h2 style="margin-top:14px; font-size:1.9rem;">Um espaço acessível para todos os públicos</h2>
+        <ul class="diff-list">
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/></svg>
+            Entrada, estacionamento e banheiro com acessibilidade para pessoas em cadeira de rodas.
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Assento com acessibilidade dedicado nas salas de espera.
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-9.3C1.4 8 3 4.6 6.4 4c2-.35 3.7.7 5.6 2.8C13.9 4.7 15.6 3.65 17.6 4c3.4.6 5 4 3.7 7.7C19 16.4 12 21 12 21z" stroke="currentColor" stroke-width="1.4"/></svg>
+            Empresa que acolhe a comunidade LGBTQ+, com espaço seguro para pessoas trans.
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.4"/></svg>
+            Pagamento por cartão de crédito, débito ou aproximação (NFC).
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="eyebrow">Avaliações</span>
+        <div class="rating-hero">
+          <span class="big">4,9</span>
+          <div>
+            <span class="stars">★★★★★</span><br>
+            <span style="font-size:0.85rem; color:#5B6A68;">45 avaliações no Google</span>
+          </div>
+        </div>
+        <div class="review-strip" id="depoimentos-mini">
+          <div class="review-card">
+            <span class="stars">★★★★★</span>
+            <p>"Clínica com atendimento humanizado e com excelentes profissionais. Super recomendo."</p>
+            <div class="who"><span>Michele Machry</span><span>3 meses atrás</span></div>
+          </div>
+          <div class="review-card">
+            <span class="stars">★★★★★</span>
+            <p>"Equipe excepcional, atenciosa e competente! Recomendo!"</p>
+            <div class="who"><span>Helen Silva</span><span>3 meses atrás</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIOS + CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Horários e contato</span>
+        <h2>Estamos no centro de Campo Mourão</h2>
+      </div>
+
+      <div class="info-band">
+        <div>
+          <h3 style="font-size:1.2rem; color:var(--ink); margin-bottom:4px;">Horário de atendimento</h3>
+          <table class="hours-table">
+            <tr><td>Segunda-feira</td><td>08:00–11:30 · 13:30–18:00</td></tr>
+            <tr><td>Terça-feira</td><td>08:00–11:30 · 13:30–18:00</td></tr>
+            <tr><td>Quarta-feira</td><td>08:00–11:30 · 13:30–18:00</td></tr>
+            <tr><td>Quinta-feira</td><td>08:00–11:30 · 13:30–18:00</td></tr>
+            <tr><td>Sexta-feira</td><td>08:00–11:30 · 13:30–18:00</td></tr>
+            <tr><td>Sábado</td><td>08:00–12:00</td></tr>
+            <tr class="closed"><td>Domingo</td><td>Fechado</td></tr>
+          </table>
+        </div>
+
+        <div class="contact-block">
+          <h3>Fale com a clínica</h3>
+          <p class="addr">Avenida Goioerê, 2259 — Centro<br>Campo Mourão - PR, 87303-110</p>
+
+          <div class="contact-line">
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M4 5c0-1 1-2 2-2h2l2 5-2 1.5c1 2.5 3 4.5 5.5 5.5L15 13l5 2v2c0 1-1 2-2 2C10.6 19 4 12.4 4 5z" stroke="currentColor" stroke-width="1.4"/></svg>
+            <a href="tel:+554499317877">(44) 99131-7877</a>
+          </div>
+          <div class="contact-line">
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M4 5c0-1 1-2 2-2h2l2 5-2 1.5c1 2.5 3 4.5 5.5 5.5L15 13l5 2v2c0 1-1 2-2 2C10.6 19 4 12.4 4 5z" stroke="currentColor" stroke-width="1.4"/></svg>
+            <a href="tel:+554431123933">(44) 3112-3933</a>
+          </div>
+          <div class="contact-line">
+            <svg class="ico" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.4"/></svg>
+            <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Goioer%C3%AA+2259+Centro+Campo+Maur%C3%A3o+PR" target="_blank" rel="noopener">Ver rotas no mapa</a>
+          </div>
+
+          <div class="tag-list">
+            <span class="tag">Aparelhos auditivos</span>
+            <span class="tag">Exames auditivos</span>
+            <span class="tag">Terapia ABA</span>
+            <span class="tag">Psicologia</span>
+            <span class="tag">Neuropsicologia</span>
+            <span class="tag">Terapia ocupacional</span>
+            <span class="tag">Psicopedagogia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="wrap">
+      <span class="eyebrow" style="justify-content:center;">Agende sua avaliação</span>
+      <h2>Cuidamos da audição, do desenvolvimento e de cada etapa da sua vida.</h2>
+      <a class="btn-primary" href="tel:+554491317877">Ligar agora — (44) 99131-7877</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; width:100%;">
+    <div class="logo">Clínica Excelência</div>
+    <span>Avenida Goioerê, 2259 — Centro, Campo Mourão - PR</span>
+  </div>
+</footer>
+
+</body>
+</html>
